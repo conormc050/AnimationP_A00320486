@@ -18,28 +18,13 @@ The clip shows walking, running, jumping, the Duster pose, karate, and the ragdo
 4. Run `Tools > Mac6 > 2 Set Up Demo In Open Scene`.
 5. Press Play and click in the Game view.
 
-## Controls
-
-| Input | Result |
-| --- | --- |
-| W A S D | Move |
-| Shift | Run |
-| Space | Jump |
-| E | Wave |
-| Q | Duster pose |
-| R | Karate stance on or off |
-| B | Walk back after the Duster pose |
-| X | Ragdoll on, press again to get back up |
-| Esc | Release the cursor |
-
 ## Work completed
 
-- Created the Mac6 character and its Walk, Wave, Duster Pose and karate stance animations in Blender.
+- Created Mac(from its always sunny) character and its Walk, Wave, Duster Pose and karate stance animations in Blender.
 - Brought the character into the Starter Assets Playground scene with a third-person camera and keyboard and mouse controls.
-- Fixed the pink materials by switching the project to the Universal Render Pipeline and converting the materials.
 - Made the Duster pose move the character forward while it walks, added the karate toggle and a walk-back.
-- Built an animation state machine, a locomotion blend tree, animation events and a ragdoll, described below.
-- Added run and jump animations from Starter Assets, retargeted onto Mac6.
+- Built an animation state machine, a locomotion blend tree, animation events and a ragdoll
+- Added run and jump animations from Starter Assets.
 
 ## Animation state machine
 
@@ -55,9 +40,9 @@ Inside the locomotion state, one value called Move blends between walking backwa
 
 ![Blend tree](docs/04-blend-tree.png)
 
-## Meta channels (animation events)
+## Meta channels
 
-Events are markers placed on the animation clips. When playback reaches one, it calls a function in a script. They drive the footstep sounds, the jump and landing, and they start and stop the forward movement in the Duster pose.
+Events are markers placed on the animation clips. When playback reaches one, it calls a function in the script. They the footstep sounds, the jump and landing, and then start and stop the forward movement in the Duster pose Anim.
 
 ![Walk clip in the Animation window](docs/05-animation-window-walk.png)
 
@@ -65,7 +50,7 @@ Events are markers placed on the animation clips. When playback reaches one, it 
 
 ## Ragdoll
 
-Each main bone has a physics body and joint that stay switched off while the character animates. Pressing X turns the animation off and lets physics take over. Pressing X again stands the character up where it landed and blends the pose back into the animation.
+Each main bone has a physics body and joint that stay switched off while the animations plays. Pressing X turns the animation off and applies physics. Pressing X again stands the character up where it landed(roughly) and blends the pose back into the animation.
 
 ![Ragdoll](docs/07-ragdoll.png)
 
@@ -76,14 +61,14 @@ Each main bone has a physics body and joint that stay switched off while the cha
 
 ## Reflection
 
-The main thing I learned is that these four elements work together as one system. The state machine decides which animation is in control, the blend tree handles the movement between idle, walk and run, the animation events tie code to exact moments in a clip, and the ragdoll hands the character over to physics and back.
+The biggest takeaway from this project as a total is that the four elements blend together as one to provide a fluid character controller, state machines decide what animation is working and in control over the rest. The blend tree handles the changes in that control from walk to run to jump constantly working, the animation events or meta channels tie the code down to the exact moment inside a clip, and then the rag doll changes control to physics and then back again to give a realistic view of a persons movements.
 
-Animation events were the most useful idea. The Duster pose first moved the character forward on a timer. Moving that onto events placed on the clip meant the movement started and stopped with the animation itself. I also found that events fire from every clip in a blend, so footsteps needed checks to avoid doubled or phantom sounds.
+Animation events are where i got to use my creativity the most. The Duster pose first moved the character forward on a timer. Moving that onto events placed on the clip meant the movement started and stopped with the animation itself taking control from the player and given to the animator entirely for a moment. I also found that events fire from every clip in a blend, so footsteps needed checks to avoid doubled or constant horrific sounds.
 
-The ragdoll was the hardest part. The joints need the right directions and limits or the knees and elbows bend the wrong way, and getting back up is only a simple blend from the lying pose to standing, so it looks basic rather than realistic.
+The ragdoll was the hardest part. The joints need the right directions and limits or the knees and elbows bend the wrong way and look like something you cant just press x to stand up from, and getting back up is only a simple blend from the lying pose to standing, so it looks basic rather than realistic as i lacked time to detail it.
 
-Other problems were practical. The scene was pink because no render pipeline was assigned, and some of my scripts reverted in the project and had to be applied again.
+Other problems were practical. The scene was pink because no render pipeline was assigned, and some of my scripts reverted in the project and had to be applied again aswell as a lot of difficulties with using blender for the first time and makehuman as a whole was trouble.
 
-If I did this again I would add a proper get-up animation, tune the run speed to stop the feet sliding, and add an on-screen readout of the current state and last event.
+If I did this again I would add a proper get-up animation, tune the run speed to stop the feet sliding, and add an on-screen readout of the current state and last event and some extra fine tuning in the model itself and some scripts.
 
 AI assistance: I used Claude to help write the scripts and to explain the Unity concepts, and I checked and tested the result in the editor.
